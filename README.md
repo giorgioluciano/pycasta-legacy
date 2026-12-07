@@ -1,3 +1,33 @@
+# pycasta (legacy)
+
+> **Archived.** This repository is a read-only snapshot of the original, pre-CGAL implementation of pycasta (source of commit `8e2faa90`, tag `v2.0` in `giorgioluciano/pycasta`). It is kept for historical reasons and for comparison. **New work and the current version live in [giorgioluciano/pycasta](https://github.com/giorgioluciano/pycasta). Please use that one.**
+>
+> Result files from the original history were intentionally not included.
+
+## Running the legacy code
+
+Tested from a fresh clone in a clean virtual environment (Python 3.14, Windows). The dependencies declared in `pyproject.toml` are not enough; also install:
+
+```bash
+pip install .
+pip install biopandas rtree
+# optional, only for SASA: freesasa (or pymol2)
+```
+
+- `biopandas` is required: without it `run_analysis.py` stops with `ModuleNotFoundError`.
+- `rtree` is needed for the ligand validation step; without it a warning is printed for every pocket and the validation is skipped.
+- `freesasa` / `pymol2` are optional; without them SASA is not computed.
+
+The example script must be run from `src/pycasta` (the example PDB files are in `src/pycasta/data/`):
+
+```bash
+cd src/pycasta
+python run_analysis.py
+```
+
+Results are written to `results/` in the working directory. The full run over all example structures is slow.
+
+---
 
 # pycasta
 
@@ -81,10 +111,3 @@ You can place such files directly in the appropriate folder.
 
 Feel free to use or modify the example data to test different types of analyses.  
 For larger or custom datasets, please follow the same folder structure and file naming conventions.
-
----
-
-
-
-
-
