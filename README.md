@@ -1,35 +1,33 @@
 # pycasta (legacy)
 
-> **Archived.** This repository is a read-only snapshot of the original, pre-CGAL implementation of pycasta (source of commit `8e2faa90`, tag `v2.0` in `giorgioluciano/pycasta`). It is kept for historical reasons and for comparison. **New work and the current version live in [giorgioluciano/pycasta](https://github.com/giorgioluciano/pycasta). Please use that one.**
+> **Archived.** This is the original, pre-CGAL implementation of pycasta (source of commit `8e2faa90`, tag `v2.0` in `giorgioluciano/pycasta`). It is kept for historical reasons and for comparison. **The current version lives in [giorgioluciano/pycasta](https://github.com/giorgioluciano/pycasta). Please use that one.**
 >
-> Result files from the original history were intentionally not included.
+> Result files from the original history are not included.
 
-## Running the legacy code
-
-Tested from a fresh clone in a clean virtual environment (Python 3.14, Windows). The dependencies declared in `pyproject.toml` are not enough; also install:
+## Install and run (version 1.0.9)
 
 ```bash
-pip install .
-pip install biopandas rtree
-# optional, only for SASA: freesasa (or pymol2)
+pip install pycasta
+pycast-demo     # copies the example PDB files to ./data and runs the analysis
 ```
 
-- `biopandas` is required: without it `run_analysis.py` stops with `ModuleNotFoundError`.
-- `rtree` is needed for the ligand validation step; without it a warning is printed for every pocket and the validation is skipped.
-- `freesasa` / `pymol2` are optional; without them SASA is not computed.
-
-The example script must be run from `src/pycasta` (the example PDB files are in `src/pycasta/data/`):
+To analyse your own structures, put the PDB files in `./data/bounded` (and optionally `./data/unbounded`) and run:
 
 ```bash
-cd src/pycasta
-python run_analysis.py
+pycast-run
 ```
 
-Results are written to `results/` in the working directory. The full run over all example structures is slow.
+Results are written to `./results` in the current directory. The run over all example structures is slow.
+
+Optional extras: `pip install pycasta[sasa]` (freesasa) or `pip install pycasta[pymol]` (pymol2). Without them SASA is not computed.
+
+Version 1.0.8 on PyPI was not usable (missing dependencies, modules not importable from an installed package). Use 1.0.9 or later.
+
+The example PDB files come from the Protein Data Bank archive (CC0 1.0). Please credit the original structure authors.
 
 ---
 
-# pycasta
+# pycasta (original README)
 
 A Python package for the detection and analysis of protein cavities.
 
@@ -82,9 +80,9 @@ A small example dataset is included in the `data/` directory for testing and dem
 
 The `data/` folder contains three subdirectories:
 
-- `bounded/` – for analysis of molecules in the **bound** state (paired analysis)
-- `unbounded/` – for analysis of molecules in the **unbound** state (paired analysis)
-- `tables/` – contains Excel files that map the correspondence between each bound and unbound molecule for paired analyses
+- `bounded/` - for analysis of molecules in the **bound** state (paired analysis)
+- `unbounded/` - for analysis of molecules in the **unbound** state (paired analysis)
+- `tables/` - contains Excel files that map the correspondence between each bound and unbound molecule for paired analyses
 
 ### Paired Analysis
 

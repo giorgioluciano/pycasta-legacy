@@ -1,17 +1,23 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=64", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pycasta"
-version = "1.0.8"
-description = "PyCAST: Pocket detection and validation in proteins"
+version = "1.0.9"
+description = "PyCAST (legacy, pre-CGAL): pocket detection and validation in proteins. Superseded by the current pycasta."
 authors = [
-    { name="Giorgio", email="giorgio@gmail.com" }
+    { name="Giorgio Luciano", email="giorgio.luciano@cnr.it" }
 ]
 license = {text = "MIT"}
 readme = "README.md"
 requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 7 - Inactive",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
 
 dependencies = [
     "numpy",
@@ -19,18 +25,34 @@ dependencies = [
     "pandas",
     "matplotlib",
     "biopython",
+    "biopandas",
     "scikit-learn",
     "tabulate",
     "plyfile",
     "trimesh",
+    "rtree",
+    "colorama",
+    "requests",
     "openpyxl"
 ]
 
+[project.optional-dependencies]
+sasa = ["freesasa"]
+pymol = ["pymol2"]
+
+[project.urls]
+Homepage = "https://github.com/giorgioluciano/pycasta"
+Legacy-source = "https://github.com/giorgioluciano/pycasta-legacy"
+
 [project.scripts]
-pycast-run = "pycasta.run_analysis:main"
+pycast-run = "pycasta.cli:main"
+pycast-demo = "pycasta.cli:demo"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+pycasta = ["data/bounded/*.pdb", "data/unbounded/*.pdb", "data/tables/*.xlsx"]
