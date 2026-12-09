@@ -1,5 +1,33 @@
+# pycasta (legacy)
 
-# pycasta
+> **Archived.** This is the original, pre-CGAL implementation of pycasta (source of commit `8e2faa90`, tag `v2.0` in `giorgioluciano/pycasta`). It is kept for historical reasons and for comparison. **The current version lives in [giorgioluciano/pycasta](https://github.com/giorgioluciano/pycasta). Please use that one.**
+>
+> Result files from the original history are not included.
+
+## Install and run (version 1.0.9)
+
+```bash
+pip install pycasta
+pycast-demo     # copies the example PDB files to ./data and runs the analysis
+```
+
+To analyse your own structures, put the PDB files in `./data/bounded` (and optionally `./data/unbounded`) and run:
+
+```bash
+pycast-run
+```
+
+Results are written to `./results` in the current directory. The run over all example structures is slow.
+
+Optional extras: `pip install pycasta[sasa]` (freesasa) or `pip install pycasta[pymol]` (pymol2). Without them SASA is not computed.
+
+Version 1.0.8 on PyPI was not usable (missing dependencies, modules not importable from an installed package). Use 1.0.9 or later.
+
+The example PDB files come from the Protein Data Bank archive (CC0 1.0). Please credit the original structure authors.
+
+---
+
+# pycasta (original README)
 
 A Python package for the detection and analysis of protein cavities.
 
@@ -52,9 +80,9 @@ A small example dataset is included in the `data/` directory for testing and dem
 
 The `data/` folder contains three subdirectories:
 
-- `bounded/` – for analysis of molecules in the **bound** state (paired analysis)
-- `unbounded/` – for analysis of molecules in the **unbound** state (paired analysis)
-- `tables/` – contains Excel files that map the correspondence between each bound and unbound molecule for paired analyses
+- `bounded/` - for analysis of molecules in the **bound** state (paired analysis)
+- `unbounded/` - for analysis of molecules in the **unbound** state (paired analysis)
+- `tables/` - contains Excel files that map the correspondence between each bound and unbound molecule for paired analyses
 
 ### Paired Analysis
 
@@ -81,10 +109,3 @@ You can place such files directly in the appropriate folder.
 
 Feel free to use or modify the example data to test different types of analyses.  
 For larger or custom datasets, please follow the same folder structure and file naming conventions.
-
----
-
-
-
-
-
