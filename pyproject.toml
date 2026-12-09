@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pycasta"
-version = "1.0.9"
+version = "1.0.10"
 description = "PyCAST (legacy, pre-CGAL): pocket detection and validation in proteins. Superseded by the current pycasta."
 authors = [
     { name="Giorgio Luciano", email="giorgio.luciano@cnr.it" }

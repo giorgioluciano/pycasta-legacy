@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Version 1.0.10 2026-12-10
+1. Fixed the matrix construction in compute_circumsphere_radius and compute_circumcenter (removed a wrong transpose), which gave wrong radii and centers for non-symmetric tetrahedra.
+
 ## Version 0.0.1 MM/DD/YYYY
 1. Upaded ...
 2. Fixed ...
